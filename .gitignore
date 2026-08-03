@@ -1,0 +1,23 @@
+# --- Private content ----------------------------------------------------
+# The repo is public; the resume is not. Everything under private/ is the
+# real fact bank, the real resume HTML, and the tailored output for actual
+# applications. See example/ for a sanitized, runnable equivalent.
+private/
+
+# --- Python ---------------------------------------------------------------
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# --- Build artifacts ------------------------------------------------------
+*.staged.pdf
+.DS_Store
+
+# --- Generated demo output ------------------------------------------------
+example/tailored/
+example/html/*.html
+!example/html/canonical.html

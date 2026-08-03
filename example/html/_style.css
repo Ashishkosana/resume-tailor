@@ -1,0 +1,29 @@
+@page { size: Letter; margin: 0.45in; }
+* { box-sizing: border-box; }
+body {
+  /* Declared == rendered. Calibri is not installed on this machine, so the
+     effective font has always been Arial; naming Arial first stops a
+     different box (Linux/CI, no Arial) from silently reflowing to two pages. */
+  font-family: Arial, Helvetica, "Helvetica Neue", "Liberation Sans", sans-serif;
+  font-size: 10pt; line-height: 1.02; color: #1a1a1a; margin: 0;
+}
+.name { font-size: 18pt; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; text-align: center; margin: 0; }
+.title { text-align: center; font-size: 10.5pt; color: #333; font-weight: 400; margin: 2px 0 4px; }
+.contact { text-align: center; font-size: 9.3pt; color: #333; margin-bottom: 2px; }
+.contact a { color: #1a1a1a; text-decoration: none; }
+h2 {
+  font-size: 12pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+  border-bottom: 1px solid #8a8a8a; padding-bottom: 1px; margin: 4px 0 2px;
+}
+p { margin: 0 0 3px; }
+ul { margin: 2px 0 4px; padding-left: 16px; }
+li { margin: 0 0 2px; }
+.role { font-weight: 400; margin-top: 2px; }
+.role .role-title { font-weight: 700; }
+.role .meta { font-weight: 400; color: #444; float: right; }
+.proj { margin-top: 5px; }
+.proj-title { font-weight: 700; }
+.proj-meta { color: #555; font-size: 9.6pt; }
+.repo { font-style: italic; color: #444; font-size: 9.3pt; }
+.edu-note { font-size: 10pt; margin-top: 2px; }
+.clear { clear: both; }

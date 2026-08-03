@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jordan Rivera Resume</title>
+<link rel="stylesheet" href="_style.css">
+</head>
+<body>
+
+<div class="name" data-fact="identity.name">JORDAN RIVERA</div>
+<div class="title" data-fact="identity.title">Software Engineer, Backend</div>
+<div class="contact" data-fact="identity.location identity.phone identity.email">Denver, CO &nbsp;|&nbsp; 555-0142 &nbsp;|&nbsp; jordan.rivera@example.com</div>
+<div class="contact" data-fact="identity.links">github.com/example-jordan &nbsp;|&nbsp; linkedin.com/in/example-jordan</div>
+
+<h2>Summary</h2>
+<p data-fact="summary.backend">Backend software engineer. I build and ship services end to end, from PostgreSQL schema design and REST APIs through to deployment on AWS with typed tests running in CI. Comfortable owning a feature from the first migration to the on-call page it eventually causes.</p>
+
+<h2>Skills</h2>
+<ul>
+<li data-fact="skill.languages"><strong>Languages:</strong> Python, Go, SQL, TypeScript, Bash, Linux</li>
+<li data-fact="skill.backend"><strong>Backend and APIs:</strong> REST, HTTP, JSON API design, FastAPI, SQLAlchemy, gRPC, idempotency, queue-based work distribution</li>
+<li data-fact="skill.cloud"><strong>Cloud and Infrastructure:</strong> AWS (Lambda, ECS, S3, SQS, CloudWatch), Terraform, Docker</li>
+<li data-fact="skill.data"><strong>Databases:</strong> PostgreSQL, Redis, SQLite, database migrations</li>
+<li data-fact="skill.testing"><strong>Testing:</strong> pytest, unit and integration testing, test doubles and fakes, mypy, ruff, load testing</li>
+<li data-fact="skill.workflow"><strong>Workflow:</strong> Git, pull request and code review, CI/CD with GitHub Actions, Agile</li>
+</ul>
+
+<h2>Experience</h2>
+<div class="role" data-fact="exp.northwind"><span class="role-title">Software Engineer</span> | Northwind Freight | Denver, CO | Jun 2023 - Present</div>
+<ul>
+<li data-fact="exp.northwind.checkout">Owns the shipment booking API in Python and FastAPI over PostgreSQL, handling <strong>12,000 shipments per day at 99.95% availability</strong>, with idempotency keys that make a retried booking safe.</li>
+<li data-fact="exp.northwind.migration">Moved the pricing tables to a new schema with zero downtime using a dual-write and backfill migration, cutting the nightly rating job from 40 hours of manual reconciliation to eight minutes, with Redis caching the hot lookups.</li>
+<li data-fact="exp.northwind.ci">Built the release pipeline in GitHub Actions with typed tests, lint and a deploy gate, and grew the integration suite to <strong>~85% coverage</strong> running on every pull request.</li>
+<li data-fact="exp.northwind.oncall">Shares the on-call rotation for six engineers, wrote the runbooks and the CloudWatch alerting that replaced them, and provisions the service's AWS infrastructure in Terraform.</li>
+</ul>
+
+<h2>Projects</h2>
+<div class="proj" data-fact="proj.tollgate">
+<span class="proj-title">tollgate | rate limiter with a shared token bucket</span>
+<span class="proj-meta">| Go, PostgreSQL, Docker</span><br>
+<span class="repo">github.com/example-jordan/tollgate</span>
+</div>
+<ul>
+<li data-fact="proj.tollgate.core">Enforces a shared rate limit across four nodes with a token bucket held in Redis and a PostgreSQL fallback, sustaining <strong>18,000 requests per second</strong> in a load test with no node exceeding its share. 42 tests.</li>
+</ul>
+
+<div class="proj" data-fact="proj.almanac">
+<span class="proj-title">almanac | offline-first note index</span>
+<span class="proj-meta">| Python, SQLite, CLI</span><br>
+<span class="repo">github.com/example-jordan/almanac</span>
+</div>
+<ul>
+<li data-fact="proj.almanac.core">Indexes <strong>200,000 notes</strong> for full-text search with an inverted index in SQLite, answering a query without a network call. 18 tests, mypy strict.</li>
+</ul>
+
+<h2>Education</h2>
+<div class="role" data-fact="edu.state"><span class="role-title">Bachelor of Science in Computer Science</span> | State University | Graduated May 2023 | GPA 3.72/4.00</div>
+
+</body>
+</html>
