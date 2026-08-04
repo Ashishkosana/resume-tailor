@@ -17,6 +17,10 @@ __pycache__/
 *.staged.pdf
 .DS_Store
 
+# --- Stray copies (not part of the tool; the root html/ held a real resume) --
+/build.py
+/html/
+
 # --- Generated demo output ------------------------------------------------
 example/tailored/
 example/html/*.html

@@ -9,7 +9,7 @@ description = "Constraint-enforced resume tailoring: select, reorder, rephrase â
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-authors = [{ name = "Ashish Kosana", email = "ashishkosana@gmail.com" }]
+authors = [{ name = "Ashish Kosana" }]
 dependencies = [
     "PyYAML>=6.0",
 ]
