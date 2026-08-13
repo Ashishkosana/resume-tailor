@@ -26,6 +26,7 @@ from .diff import ClaimDiff, compare
 from .factbank import FactBank, load
 from .notes import build_notes
 from .prompt import build_prompt
+from .render import claims
 from .validate import Report, validate
 
 
@@ -128,7 +129,9 @@ def tailor(
     built = build_pdf.build(
         source,
         out_dir / pdf_filename(bank, draft=True),
-        required_patterns=bank.required_patterns(),
+        required_patterns=bank.required_patterns(
+            {fid for claim in claims(tailored_html) for fid in claim.fact_ids}
+        ),
     )
     return TailorResult(
         slug=slug,

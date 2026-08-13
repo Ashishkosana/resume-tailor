@@ -17,6 +17,7 @@ from .agent import AgentError, replay
 from .config import Workspace, resolve
 from .factbank import FactBankError, load
 from .pipeline import PipelineError, approve, pdf_filename, tailor
+from .render import claims
 from .validate import validate
 
 OK, FAILED, MISUSE = 0, 1, 2
@@ -182,7 +183,8 @@ def _cmd_build(args: argparse.Namespace) -> int:
         return FAILED
 
     out = workspace.output_dir(args.slug) / pdf_filename(bank, draft=True)
-    result = build_pdf.build(source, out, required_patterns=bank.required_patterns())
+    cited = {fid for claim in claims(source.read_text(encoding="utf-8")) for fid in claim.fact_ids}
+    result = build_pdf.build(source, out, required_patterns=bank.required_patterns(cited))
     if not result.ok:
         print("BUILD FAILED — nothing was written:", file=sys.stderr)
         for problem in result.problems:

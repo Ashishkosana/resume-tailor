@@ -25,3 +25,7 @@ __pycache__/
 example/tailored/
 example/html/*.html
 !example/html/canonical.html
+
+# local tooling + private strategy notes
+.serena/
+ATS-RESUME-STANDARD.md

@@ -206,9 +206,16 @@ class FactBank:
             if fact.selectable and (allow_vendor_names or not fact.vendor_named)
         ]
 
-    def required_patterns(self) -> tuple[str, ...]:
-        """Regexes that must survive into the PDF text layer (from identity facts)."""
-        return tuple(fact.verify for fact in self if fact.verify)
+    def required_patterns(self, fact_ids: Iterable[str] | None = None) -> tuple[str, ...]:
+        """Regexes that must survive into the PDF text layer (from identity facts).
+
+        Scoped to the facts a document actually cites when *fact_ids* is given.
+        A lane may carry its own contact details — an India-targeted resume lists
+        an Indian phone number and no US one — so a bank-wide requirement would
+        demand every number on every document.
+        """
+        chosen = self.facts.values() if fact_ids is None else self._resolve(fact_ids)
+        return tuple(fact.verify for fact in chosen if fact.verify)
 
 
 # --------------------------------------------------------------------------

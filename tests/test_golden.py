@@ -25,6 +25,7 @@ from resume_tailor.agent import replay
 from resume_tailor.config import Workspace
 from resume_tailor.factbank import load
 from resume_tailor.pipeline import tailor
+from resume_tailor.render import claims
 from resume_tailor.validate import validate
 
 pytestmark = pytest.mark.requires_private
@@ -144,7 +145,8 @@ def test_the_rendered_pdf_matches_the_one_built_by_hand(
 
     bank = load(workspace.fact_bank)
     out = tmp_path / "golden.pdf"
-    result = build.build(staged, out, required_patterns=bank.required_patterns())
+    cited = {fid for claim in claims(staged.read_text(encoding="utf-8")) for fid in claim.fact_ids}
+    result = build.build(staged, out, required_patterns=bank.required_patterns(cited))
 
     assert result.ok, result.problems
     assert build.extract_text(out) == build.extract_text(reference)
