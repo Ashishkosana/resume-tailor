@@ -54,13 +54,14 @@ SCORED_SECTIONS: frozenset[str] = frozenset(
 _VERBS = (
     "added architected audited authored automated benchmarked broke built "
     "cached consolidated converted created cut debugged decomposed deleted "
-    "delivered deployed designed diagnosed documented doubled drove eliminated "
-    "enforced engineered established expanded extended fixed generalized "
-    "handled hardened implemented improved instrumented integrated introduced "
+    "caught closed delivered deployed designed diagnosed documented doubled "
+    "drove eliminated enforced engineered established expanded extended fixed "
+    "found generalized handled hardened identified implemented improved "
+    "instrumented integrated introduced "
     "landed launched led localized merged migrated modeled negotiated "
     "optimized owned packaged parallelized ported presented prevented profiled "
     "provisioned published ran rebuilt reclaimed recovered reduced refactored "
-    "released replaced resolved rewrote scaled scoped secured shipped "
+    "released removed replaced resolved rewrote scaled scoped secured shipped "
     "simplified solved specified sped stabilized standardized taught tested "
     "traced trimmed tuned unblocked upstreamed validated verified wired wrote"
 )
