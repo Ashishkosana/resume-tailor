@@ -16,6 +16,7 @@ from . import build as build_pdf
 from .agent import AgentError, replay
 from .config import Workspace, resolve
 from .factbank import FactBankError, load
+from .impact import assess
 from .pipeline import PipelineError, approve, pdf_filename, tailor
 from .render import claims
 from .validate import validate
@@ -68,7 +69,24 @@ def build_parser() -> argparse.ArgumentParser:
     p_validate = sub.add_parser("validate", help="check a resume against the fact bank")
     p_validate.add_argument("target", help="a slug, or a path to an HTML file")
     p_validate.add_argument("--allow-vendor-names", action="store_true")
+    p_validate.add_argument(
+        "--quiet-impact",
+        action="store_true",
+        help="skip the ownership/number strength pass",
+    )
     _add_workspace_flags(p_validate)
+
+    p_impact = sub.add_parser(
+        "impact",
+        help="score bullets for ownership verbs and hard numbers (advisory)",
+    )
+    p_impact.add_argument("target", help="a slug, or a path to an HTML file")
+    p_impact.add_argument(
+        "--strict",
+        action="store_true",
+        help="exit 1 if any bullet is weak (for CI)",
+    )
+    _add_workspace_flags(p_impact)
 
     p_build = sub.add_parser("build", help="re-render a tailored resume to PDF")
     p_build.add_argument("slug")
@@ -92,6 +110,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         handler = {
             "tailor": _cmd_tailor,
             "validate": _cmd_validate,
+            "impact": _cmd_impact,
             "build": _cmd_build,
             "approve": _cmd_approve,
             "facts": _cmd_facts,
@@ -156,13 +175,38 @@ def _cmd_validate(args: argparse.Namespace) -> int:
         print(f"error: no such resume {args.target!r}", file=sys.stderr)
         return MISUSE
 
-    report = validate(
-        target.read_text(encoding="utf-8"), bank, allow_vendor_names=args.allow_vendor_names
-    )
+    html = target.read_text(encoding="utf-8")
+    report = validate(html, bank, allow_vendor_names=args.allow_vendor_names)
     print(f"{target}: {report.summary()}")
     for finding in report.findings:
         print(f"  {finding}")
+
+    # Advisory, and printed even on a failed validate: a weak bullet and an
+    # ungrounded one are different problems and he will want to fix both in
+    # the same editing pass.
+    if not args.quiet_impact:
+        strength = assess(html)
+        print(f"{target}: {strength.summary()}")
+        for note in strength.notes:
+            print(f"  {note}")
+
     return OK if report.ok else FAILED
+
+
+def _cmd_impact(args: argparse.Namespace) -> int:
+    workspace = _workspace(args)
+    target = Path(args.target)
+    if not target.exists():
+        target = workspace.source_for(args.target)
+    if not target.exists():
+        print(f"error: no such resume {args.target!r}", file=sys.stderr)
+        return MISUSE
+
+    strength = assess(target.read_text(encoding="utf-8"))
+    print(f"{target}: {strength.summary()}")
+    for note in strength.notes:
+        print(f"  {note}")
+    return FAILED if args.strict and not strength.clean else OK
 
 
 def _cmd_build(args: argparse.Namespace) -> int:

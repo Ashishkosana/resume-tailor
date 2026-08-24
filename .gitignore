@@ -29,3 +29,6 @@ example/html/*.html
 # local tooling + private strategy notes
 .serena/
 ATS-RESUME-STANDARD.md
+
+# Private kickoff prompt: names employer internals, not for a public repo.
+JD-TO-RESUME-PROMPT.md
